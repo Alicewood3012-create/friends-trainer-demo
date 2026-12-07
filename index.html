@@ -282,6 +282,7 @@ input:disabled { background: #eee6d8; opacity: 1; }
   text-align: center;
 }
 .pod > svg { width: 61px; height: 77px; margin: 0 auto 14px; filter: drop-shadow(2px 4px 1px #77503a26); }
+.pod > img { display:block; width:auto; height:96px; margin:0 auto 12px; filter: drop-shadow(2px 4px 1px #77503a26); }
 .pod .big { font-size: 25px; margin: 15px 0 9px; }
 .pod .en { font-size: 16px; margin: 16px 0 8px; }
 .pod .mu { font-size: 13px; }
@@ -296,6 +297,7 @@ input:disabled { background: #eee6d8; opacity: 1; }
   font: 36px/1.2 'Caveat', cursive;
   transform: rotate(-5deg);
 }
+#rt:has(.pod.ko)::after{content:'한국어로 말해요!';font-family:'Nanum Pen Script','Noto Sans KR',cursive;font-size:30px}
 .wl { color: #f8e9d4; margin-top: 24px; font-size: 14px; }
 .wl summary { padding: 13px 0; cursor: pointer; border-bottom: 1px solid #bea0bb50; font-weight: 700; }
 .wl ul { max-height: 60vh; overflow: auto; background: #fff9ed; color: var(--tx); padding: 18px 22px 18px 36px; border: 1px solid #d2b98c; border-radius: 14px; margin-top: 12px; }
@@ -382,7 +384,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .wrap{grid-template-areas:"bar bar bar" "sd app rt"}
 @media(min-width:1151px){.bar .gl{flex-wrap:nowrap;width:auto;margin-left:auto;align-self:flex-start}.bar .gl .gb{white-space:nowrap}}
 @media(max-width:1150px){.wrap{grid-template-areas:"bar bar" "sd app" "sd rt"}#rt{display:block}#rt::after{display:none}}
-@media(max-width:740px){.wrap{grid-template-areas:"bar" "sd" "rt" "app"}#rt .pod svg{display:none}#rt .pod{padding:12px}}
+@media(max-width:740px){.wrap{grid-template-areas:"bar" "sd" "rt" "app"}#rt .pod svg,#rt .pod>img{display:none}#rt .pod{padding:12px}}
 
 .ep.plus{border-style:dashed}
 .home{text-align:center}
@@ -938,7 +940,7 @@ let cur,SNAP,OP=false;
 function back(){P.d[VIEW]=ST=JSON.parse(SNAP);save();hub()}
 function rtinit(){const u=BONUS.filter(c=>!st(c)),p=u.length?u:BONUS;cur=p[Math.floor(Math.random()*p.length)];rt("")}
 function rt(m){const c=cur;
- $("#rt").innerHTML=`<div class="pod"><svg viewBox="0 0 120 150" width="84" aria-hidden="true"><rect x="10" y="5" width="100" height="140" rx="8" fill="#7b4bb7"/><circle cx="60" cy="62" r="30" fill="none" stroke="#ffd23f" stroke-width="8"/><circle cx="60" cy="62" r="8" fill="#ffd23f"/><circle cx="92" cy="100" r="5" fill="#ffd23f"/></svg><div class="mu">Phrase of the day</div><div class="big">${c.w}</div><div>${c.r}</div><p class="en">${c.e}</p><div class="mu">${c.t}</div>`+
+ $("#rt").innerHTML=`<div class="pod${LANG=="ko"?" ko":""}">${LANG=="ko"?`<img src="phrase-kr.webp" alt="" aria-hidden="true">`:`<img src="phrase-us.webp" alt="" aria-hidden="true">`}<div class="mu">${LANG=="ko"?"Phrase of the day · 오늘의 표현":"Phrase of the day"}</div><div class="big">${c.w}</div><div>${c.r}</div><p class="en">${c.e}</p><div class="mu">${c.t}</div>`+
  (m?`<p class="ok2">${m}</p><button class="btn o wide" onclick="rtinit()">Another word</button>`:!canEdit()?"":`<div class="row"><button class="btn o" onclick="bm('n')">Don’t know</button><button class="btn g" onclick="bm('k')">Know</button></div>`)+`</div>`}
 function bm(v){if(!canEdit())return;ST[kid(cur)]=v;save();topbar();rt("Saved to “"+FN[v]+"” ✓")}
 
@@ -1583,8 +1585,9 @@ function pick(v){
  $("#who").value=VIEW;
 }
 function rtinit(){
- if(LANG=="ko"){$("#rt").innerHTML=`<div class="kosay">한국어로 말해요!</div>`;return}
- const u=BONUS.filter(c=>!st(c)),p=u.length?u:BONUS;cur=p[Math.floor(Math.random()*p.length)];rt("");
+ const src=LANG=="ko"?KB():BONUS;
+ if(!src.length){$("#rt").innerHTML=`<div class="kosay">한국어로 말해요!</div>`;return}
+ const u=src.filter(c=>!st(c)),p=u.length?u:src;cur=p[Math.floor(Math.random()*p.length)];rt("");
 }
 /* ---- start ---- */
 {const s=P.customK;P.customK=[];mergeCustom(s,"ko")}
