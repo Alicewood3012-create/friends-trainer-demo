@@ -297,7 +297,6 @@ input:disabled { background: #eee6d8; opacity: 1; }
   font: 36px/1.2 'Caveat', cursive;
   transform: rotate(-5deg);
 }
-#rt:has(.pod.ko)::after{content:'한국어로 말해요!';font-family:'Nanum Pen Script','Noto Sans KR',cursive;font-size:30px}
 .wl { color: #f8e9d4; margin-top: 24px; font-size: 14px; }
 .wl summary { padding: 13px 0; cursor: pointer; border-bottom: 1px solid #bea0bb50; font-weight: 700; }
 .wl ul { max-height: 60vh; overflow: auto; background: #fff9ed; color: var(--tx); padding: 18px 22px 18px 36px; border: 1px solid #d2b98c; border-radius: 14px; margin-top: 12px; }
@@ -940,8 +939,8 @@ let cur,SNAP,OP=false;
 function back(){P.d[VIEW]=ST=JSON.parse(SNAP);save();hub()}
 function rtinit(){const u=BONUS.filter(c=>!st(c)),p=u.length?u:BONUS;cur=p[Math.floor(Math.random()*p.length)];rt("")}
 function rt(m){const c=cur;
- $("#rt").innerHTML=`<div class="pod${LANG=="ko"?" ko":""}">${LANG=="ko"?`<img src="phrase-kr.webp" alt="" aria-hidden="true">`:`<img src="phrase-us.webp" alt="" aria-hidden="true">`}<div class="mu">${LANG=="ko"?"Phrase of the day · 오늘의 표현":"Phrase of the day"}</div><div class="big">${c.w}</div><div>${c.r}</div><p class="en">${c.e}</p><div class="mu">${c.t}</div>`+
- (m?`<p class="ok2">${m}</p><button class="btn o wide" onclick="rtinit()">Another word</button>`:!canEdit()?"":`<div class="row"><button class="btn o" onclick="bm('n')">Don’t know</button><button class="btn g" onclick="bm('k')">Know</button></div>`)+`</div>`}
+ $("#rt").innerHTML=`<div class="pod">${LANG=="ko"?`<img src="phrase-kr.webp" alt="" aria-hidden="true">`:`<img src="phrase-us.webp" alt="" aria-hidden="true">`}<div class="mu">${LANG=="ko"?"Phrase of the day · 오늘의 표현":"Phrase of the day"}</div><div class="big">${c.w}</div><div>${c.r}</div><p class="en">${c.e}</p><div class="mu">${c.t}</div>`+
+ (m?`<p class="ok2">${m}</p><button class="btn o wide" onclick="rtinit()">Another word</button>`:!canEdit()?"":`<div class="row"><button class="btn o" onclick="bm('n')">Don’t know</button><button class="btn g" onclick="bm('k')">Know</button></div>`)+`</div>`+(LANG=="ko"?`<div class="kosay">한국어로 말해요!</div>`:"")}
 function bm(v){if(!canEdit())return;ST[kid(cur)]=v;save();topbar();rt("Saved to “"+FN[v]+"” ✓")}
 
 const ro=()=>canEdit()?"":`<div class="note">👀 Read-only: you’re viewing ${NM[VIEW]||"someone"}’s progress${P.up[VIEW]?` (updated ${P.up[VIEW]})`:" (nothing synced yet)"} <button class="btn o" style="margin-top:6px" onclick="cpullView(VIEW,1)">↻ Refresh</button><span id="csv" class="mu"></span></div>`;
