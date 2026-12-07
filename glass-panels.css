@@ -1,0 +1,67 @@
+/* Translucent surfaces sit above the illustration without obscuring it. */
+:root {
+  color-scheme: dark;
+  --glass-rgb: 42 31 47;
+  --glass-ink: #fffaf3;
+  --glass-muted: #f2e9e0;
+  --glass-edge: #ffffff54;
+  --glass-shadow: 0 3px 9px #14101938, inset 0 1px #ffffff20;
+  --glass-active: 99 63 108;
+  --glass-good: 34 76 58;
+  --glass-bad: 116 44 60;
+}
+body:has(#rt .kosay) { --glass-rgb: 54 35 31; }
+body:has(#who option[value="yulia"]:checked):not(:has(#rt .kosay)) {
+  --glass-rgb: 32 44 62;
+  --glass-active: 51 67 104;
+}
+
+body:has(#who option[value="nastya"]:checked):not(:has(#rt .kosay)) {
+  --glass-rgb: 20 49 47;
+  --glass-active: 35 76 71;
+}
+body:has(#who option[value="dasha"]:checked):not(:has(#rt .kosay)) {
+  --glass-rgb: 36 25 44;
+  --glass-active: 74 46 85;
+  --glass-edge: #f9deb65c;
+}
+
+:is(.bar, #sd, .home, .q, .card, .sel, .pod, .mdc, .ml, .wl ul, .bc, .kosay) {
+  --glass-opacity: .65;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+:is(.bar, #sd, .home, .q, .card, .sel, .pod, .mdc, .ml, .wl ul, .bc, .kosay,
+    .ep, .sdh, .gb, .btn, .opt, .ck, .chip, .tabs button, .ser, .mk, .note,
+    .vex, .gb2 .ex, input:not([type="checkbox"]), textarea, #app > .ttl,
+    #app > .gpw, #app > .pg, #app > .back, .wl > summary), #rt::after {
+  /* The course themes have more specific opaque surface rules. */
+  background-color: rgb(var(--surface-rgb, var(--glass-rgb)) / var(--glass-opacity, .76)) !important;
+  color: var(--glass-ink) !important;
+  border-color: var(--glass-edge) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+:is(.bar, .card, .q, .pod, .mdc, .btn) { background-image: none !important; }
+:is(.card, .q, .sel, .pod, .mdc, .ml, .bc, .home)
+  :is(.big, .en, .mu, .gb2 > b, .mg summary, .exr, .au, .lb, .bhint, h2, h3, a:not(.btn)),
+:is(.hs, .sel-l, .ep small, .sdh i, .cr > span, .ser span, .bgrid .bt, .pg, .wl) {
+  color: var(--glass-muted) !important;
+}
+body .gb b {
+  background-color: #ffffff28;
+  color: var(--glass-ink);
+}
+:is(.ep.on, .chip.on, .tabs button.on, .ck:has(input:checked), .btn:not(.o)) { --surface-rgb: var(--glass-active); }
+:is(.opt.ok, .btn.g, .mk.k.on, .gb[onclick$=",'k')"], .hubq [onclick="go('quiz')"]) { --surface-rgb: var(--glass-good); }
+:is(.opt.no, .mk.n.on, .gb[onclick$=",'n')"]) { --surface-rgb: var(--glass-bad); }
+:is(.fb.ok, .ok2) { color: #baf4cb; }
+:is(.fb.no, .gb2 .er) { color: #ffd0d4; }
+#app > :is(.ttl, .gpw, .pg, .back), .wl > summary, #rt::after {
+  padding: .45em .75em;
+  border-radius: 10px;
+}
+#app .home .ttl { background: transparent; box-shadow: none; color: var(--glass-ink); }
+:is(input, textarea)::placeholder { color: #ede0d4 !important; }
+:is(.ep, .sdh, .gb, .btn, .opt, .chip, .mk):hover:not(:disabled) {
+  --glass-edge: #ffffff8a;
+}

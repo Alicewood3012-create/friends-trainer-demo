@@ -1,0 +1,128 @@
+body:not(:has(#rt .kosay)) {
+  --sticker-sheet: url('english-stickers.webp');
+  --bg: #3f303b;
+  --cd: #fff3dd;
+  --tx: #392d34;
+  --mu: #67574f;
+  --pr: #6a466b;
+  --ln: #d6b589;
+  --fl: #f1dfc0;
+  --shadow: 0 12px 28px #21142030;
+  background: radial-gradient(ellipse at top left, #6b4a57, transparent 55%), var(--bg);
+}
+body:not(:has(#rt .kosay)) .bar {
+  background: linear-gradient(110deg, #442e42, #5c3b48);
+  border-color: #947363;
+}
+body:not(:has(#rt .kosay)) :is(#sd, .q, .sel, .pod, .mdc, .ml, .wl ul, .bc) {
+  background: var(--cd);
+  border-color: #d6b589;
+}
+body:not(:has(#rt .kosay)) :is(.ttl, .hs, .gpw, .wl, .back, #rt::after) { color: #fff1db; }
+body:not(:has(#rt .kosay)) .back:hover { color: #ffd884; }
+body:not(:has(#rt .kosay)) .home .hero2 {
+  margin: 20px auto 0;
+  border-radius: 18px;
+  border: 1px solid #8e696e;
+  box-shadow: var(--shadow);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+body:not(:has(#rt .kosay)) .sdh { background: #ead8e9; color: #543753; border-color: #d4bad3; }
+body:not(:has(#rt .kosay)) .ep.mixb { background: #e2e9cf; color: #3b5030; border-color: #b2bd96; }
+body:not(:has(#rt .kosay)) :is(.ep.on, .chip.on, .tabs button.on, .ck:has(input:checked)) {
+  background: #f0d89e;
+  color: #553a2d;
+  border-color: #bd9651;
+}
+body:not(:has(#rt .kosay)) .card { background: linear-gradient(145deg, #fff3dd, #ead9e8); border-color: #c7a5bc; }
+body:not(:has(#rt .kosay)) .card:has(.vex) { background: linear-gradient(145deg, #fff3dd, #e5ead1); border-color: #acba96; }
+body:not(:has(#rt .kosay)) .btn:not(.o) { background: #684569; border-color: #684569; border-bottom-color: #49314a; }
+body:not(:has(#rt .kosay)) .btn.g,
+body:not(:has(#rt .kosay)) .hubq .btn[onclick="go('quiz')"] { background: #476043; border-color: #476043; border-bottom-color: #32482e; }
+body:not(:has(#rt .kosay)) .hubq .btn[onclick="go('gap')"] { background: #845526; border-color: #845526; border-bottom-color: #5e3c1c; }
+@media (max-width: 740px) {
+  body:not(:has(#rt .kosay)) .home .hero2 { margin-top: 14px; border-radius: 12px; }
+}
+
+body:has(#who option[value="yulia"]:checked):not(:has(#rt .kosay)) {
+  isolation: isolate;
+  --profile-scene: url('central-park-empty.webp');
+  --profile-shade: linear-gradient(#23314938, #23314938);
+}
+body:has(#who option[value="yulia"]:checked):not(:has(#rt .kosay)):has(#app .home) {
+  --profile-scene: url('central-park-winter.webp');
+  --profile-shade: linear-gradient(90deg, #24314736, transparent 28%, transparent 74%, #24314736);
+}
+body:has(#who option[value="dasha"]:checked):not(:has(#rt .kosay)) {
+  isolation: isolate;
+  --profile-scene: url('dasha-room-empty.webp');
+  --profile-shade: linear-gradient(#20142530, #20142530);
+  --scene-fallback: url('dasha-room-empty.webp');
+}
+body:has(#who option[value="dasha"]:checked):not(:has(#rt .kosay)):has(#app .home) {
+  --profile-scene: url('dasha-room.webp');
+  --profile-shade: linear-gradient(90deg, #20142555, transparent 26%, transparent 74%, #20142555);
+}
+body:has(#who option[value="nastya"]:checked):not(:has(#rt .kosay)) {
+  isolation: isolate;
+  --profile-scene: url('nastya-thai-bay.webp');
+  --profile-shade: linear-gradient(#0b302f30, #0b302f30);
+  --scene-fallback: url('nastya-thai-bay.webp');
+}
+body:has(#who option[value="nastya"]:checked):not(:has(#rt .kosay)):has(#app .home) {
+  --profile-scene: url('nastya-thai-toast.webp');
+  --profile-shade: linear-gradient(90deg, #0b302f44, transparent 28%, transparent 74%, #0b302f44);
+}
+body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay))::before {
+  display: block;
+  inset: 0;
+  background: var(--profile-shade), var(--profile-scene) center / cover no-repeat;
+}
+body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)) #app .hero2 {
+  display: none;
+}
+body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)) .home {
+  padding: 16px;
+  text-align: start;
+  border: 1px solid #d6b589;
+  border-radius: 18px;
+  background: #fff3dd;
+  box-shadow: var(--shadow);
+}
+body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)) .home :is(.ttl, .hs) {
+  color: var(--tx);
+}
+body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)) .home .btn.wide {
+  width: 100%;
+}
+body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)):not(:has(#app .home))
+  :is(#app > .ttl, #app > .gpw, #app > .pg, #app > .back, .wl > summary) {
+  padding: .45em .75em;
+  border-radius: 10px;
+  background: #fff3dd;
+  color: var(--tx);
+}
+@media (min-width: 1101px) {
+  body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)):has(#app .home) .wrap {
+    min-height: 100svh;
+    grid-template-columns: 220px minmax(0, 1fr) clamp(280px, 24vw, 340px);
+    grid-template-areas: "bar bar bar" "sd . app" "sd . rt";
+    grid-template-rows: auto auto 1fr;
+  }
+}
+@media (max-width: 1100px) {
+  body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)) .home {
+    margin-top: clamp(225px, 36vh, 410px);
+  }
+}
+@media (max-width: 740px) {
+  body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)):has(#app .home) .wrap {
+    grid-template-areas: "bar" "app" "sd" "rt";
+  }
+  body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)):has(#app .home)::before {
+    background: var(--profile-shade),
+                var(--profile-scene) center 45% / auto max(36svh, 50vw) no-repeat,
+                var(--scene-fallback, url('central-park-empty.webp')) center / cover no-repeat;
+  }
+}

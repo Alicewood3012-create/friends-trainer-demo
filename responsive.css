@@ -1,0 +1,70 @@
+/* Адаптация под телефон, планшет и телефон лёжа. Только оформление. */
+
+/* --- компактная шапка: телефон и телефон лёжа --- */
+@media (max-width: 740px), (max-height: 500px) {
+  .bar { padding: 26px 12px 10px !important; min-height: 0 !important; gap: 6px !important; }
+  .bar::before { top: 9px !important; left: 14px !important; font-size: 9px !important; }
+  .bar .dots { display: none; }
+  .bar h1 { font-size: 17px !important; line-height: 1.2 !important; margin: 0 !important; }
+  .bar .gl { gap: 6px !important; }
+  .bar .gtop { flex-wrap: nowrap !important; gap: 6px !important; width: 100%; }
+  .bar .gtop .gb { flex: 1 1 0; min-width: 0; padding: 7px 8px !important; font-size: 13px !important; }
+  .bar .cnt { gap: 5px !important; width: 100%; }
+  .bar .cr { flex-wrap: nowrap !important; gap: 5px !important; width: 100%; }
+  .bar .gtop .gb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .gb b { margin-left: 3px !important; padding: 0 5px !important; min-width: 0 !important; }
+  .bar .cr > span { width: 58px !important; flex: none; font-size: 9px !important; margin: 0 !important; letter-spacing: .04em; }
+  .bar .cr .gb { flex: 1 1 0 !important; min-width: 0; padding: 7px 4px !important; font-size: 11.5px !important; white-space: nowrap; gap: 3px !important; overflow: hidden; }
+}
+
+/* --- телефон, главная: картинка с героями под шапкой, их лица видны --- */
+@media (max-width: 740px) {
+  body:has(#app .home) { --hero-top: 150px; --hero-h: clamp(220px, 38svh, 340px); }
+  body:has(#app .home)::before {
+    background:
+      var(--profile-shade, linear-gradient(transparent, transparent)),
+      var(--profile-scene, var(--cafe-background)) center var(--hero-top) / auto var(--hero-h) no-repeat,
+      var(--scene-fallback, url('hanok-empty.webp')) center / cover no-repeat !important;
+  }
+  body:has(#rt .kosay):has(#app .home)::before {
+    background:
+      linear-gradient(180deg, #38281955, transparent 36%, #e4c8a077),
+      var(--cafe-background) center var(--hero-top) / auto var(--hero-h) no-repeat,
+      url('hanok-empty.webp') center / cover no-repeat !important;
+  }
+  body:has(#app .home) .home { margin-top: calc(var(--hero-h) - 18px) !important; }
+}
+
+/* --- планшет вертикально: меню чуть шире, чтобы подписи не ломались --- */
+@media (min-width: 741px) and (max-width: 1100px) {
+  .wrap { grid-template-columns: minmax(190px, 230px) minmax(0, 1fr) !important; }
+  #sd .ep { white-space: normal; }
+}
+@media (min-width: 741px) and (max-width: 1100px) and (orientation: portrait) {
+  body:has(#app .home) .home { margin-top: clamp(260px, 30svh, 380px) !important; }
+}
+
+/* --- телефон лёжа: герои на фоне, панели ниже при прокрутке --- */
+@media (max-height: 500px) and (orientation: landscape) {
+  body:has(#app .home) .home { margin-top: 160px !important; }
+  .wrap { gap: 10px !important; }
+  .mdc { max-height: 92svh; overflow: auto; }
+}
+
+/* --- удобные кнопки для пальцев --- */
+@media (hover: none) and (pointer: coarse) {
+  .btn, .gb, .ep, .mk, .ck, .chip { min-height: 40px; }
+  .mk { width: 44px; height: 44px; }
+}
+
+/* --- очень узкие телефоны (до 380px): подпись счётчика отдельной строкой --- */
+@media (max-width: 380px) {
+  .bar .cr { flex-wrap: wrap !important; }
+  .bar .cr > span { width: 100% !important; }
+  body:has(#app .home) { --hero-top: 190px; }
+}
+@media (max-width: 420px) {
+  .bar .gtop #who { flex: .8 1 0; }
+  .bar .gtop #lg { flex: 1.5 1 0; text-overflow: clip; }
+  .bar .gtop .gb { font-size: 12px !important; padding: 7px 5px !important; }
+}

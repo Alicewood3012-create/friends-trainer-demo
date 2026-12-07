@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap');
+
+/* The existing Korean side panel is present only while Yulia's Korean course is active. */
+body:has(#rt .kosay) {
+  --sticker-sheet: url('hanok-stickers.webp');
+  --bg: #ede2cc;
+  --cd: #fff8e9;
+  --tx: #32291f;
+  --mu: #645544;
+  --pr: #634563;
+  --ok: #3e593b;
+  --bd: #883c45;
+  --ln: #ccb28b;
+  --fl: #efe2c8;
+  --shadow: 0 8px 24px #402b1a18;
+  background: radial-gradient(ellipse at top right, #e1e4c6, transparent 52%),
+              radial-gradient(ellipse at top left, #e5d4e2, transparent 52%), var(--bg);
+}
+/* One viewport background per screen. The home artwork only shows on the home screen. */
+body:has(#rt .kosay) {
+  isolation: isolate;
+  --cafe-background: url('hanok-empty.webp');
+  --cafe-shade: linear-gradient(transparent, transparent);
+}
+body:has(#rt .kosay)::before {
+  display: block;
+  inset: 0;
+  background: var(--cafe-shade), var(--cafe-background) center / cover no-repeat;
+}
+body:has(#rt .kosay):has(#app .home) {
+  --cafe-background: url('hanok-cafe-wide.webp');
+  --cafe-shade: linear-gradient(90deg, #21170c55, transparent 27%, transparent 73%, #21170c55);
+}
+body:has(#rt .kosay) .home .hero2 { display: none; }
+body:has(#rt .kosay) .home {
+  text-align: start;
+  padding: 16px;
+  border: 1px solid #d7be9f;
+  border-radius: 18px;
+  background: #fff8ebf5;
+  box-shadow: var(--shadow);
+}
+body:has(#rt .kosay) .home .sel { margin: 12px 0; }
+body:has(#rt .kosay) .home .btn.wide { width: 100%; }
+@media (min-width: 1101px) {
+  body:has(#rt .kosay):has(#app .home) .wrap {
+    min-height: 100svh;
+    grid-template-columns: 220px minmax(0, 1fr) clamp(280px, 24vw, 340px);
+    grid-template-areas: "bar bar bar" "sd . app" "sd . rt";
+    grid-template-rows: auto auto 1fr;
+  }
+}
+@media (max-width: 1100px) {
+  body:has(#rt .kosay):has(#app .home)::before {
+    background: linear-gradient(180deg, #38281988, transparent 36%, #e4c8a077),
+                var(--cafe-background) center / cover no-repeat;
+  }
+  body:has(#rt .kosay) .home { margin-top: clamp(225px, 36vh, 410px); }
+}
+@media (max-width: 740px) {
+  body:has(#rt .kosay):has(#app .home) .wrap {
+    grid-template-areas: "bar" "app" "sd" "rt";
+  }
+  body:has(#rt .kosay):has(#app .home)::before {
+    background: linear-gradient(180deg, #38281955, transparent 36%, #e4c8a077),
+                var(--cafe-background) center 38% / auto max(46svh, 67vw) no-repeat,
+                url('hanok-empty.webp') center / cover no-repeat;
+  }
+}
+body:has(#rt .kosay) .bar {
+  background: linear-gradient(110deg, #3d2d26, #5b3b57);
+  border-color: #634938;
+}
+body:has(#rt .kosay) :is(#sd, .q, .sel, .pod, .mdc, .ml, .wl ul, .bc) {
+  background: var(--cd);
+  border-color: #dac5a6;
+}
+body:has(#rt .kosay) .card { background: linear-gradient(145deg, #fff8e9, #eadde9); border-color: #c7a8c1; }
+body:has(#rt .kosay) .card:has(.vex) { background: linear-gradient(145deg, #fff8e9, #e5ead1); border-color: #b4bf94; }
+body:has(#rt .kosay) :is(.ep, .opt, input, textarea, .btn.o, .ck, .chip) {
+  background-color: #fff8e9;
+  border-color: #ccb28b;
+}
+body:has(#rt .kosay) :is(.sdh, .chip.on, .tabs button.on, .ck:has(input:checked)) {
+  background-color: #e6d8e8;
+  color: #48304a;
+  border-color: #b79bb7;
+}
+body:has(#rt .kosay) :is(.ep.mixb, .ep.on, .gb2 .ex, .vex) {
+  background-color: #e3e8ce;
+  color: #364533;
+  border-color: #adb98f;
+}
+body:has(#rt .kosay) .opt.ok { background: #e2ebd8; border-color: #68825f; }
+body:has(#rt .kosay) .opt.no { background: #f5e1df; border-color: #ad6566; }
+body:has(#rt .kosay) .btn:not(.o) { background: #654764; border-color: #654764; border-bottom-color: #422e44; }
+body:has(#rt .kosay) .btn.g,
+body:has(#rt .kosay) .hubq .btn[onclick="go('quiz')"] { background: #4b6143; border-color: #4b6143; border-bottom-color: #354731; }
+body:has(#rt .kosay) .hubq .btn[onclick="go('gap')"] { background: #805828; border-color: #805828; border-bottom-color: #593916; }
+body:has(#rt .kosay) .kosay {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #d6c1a0;
+  border-radius: 14px;
+  background: #f7edd8;
+  color: #5a3e58;
+  font-size: clamp(16px, 2vw, 22px);
+  transform: none;
+}
+body .ko-emoji { display: none; }
+body :is(.ko-sticker, .sdh)::before {
+  content: '';
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  vertical-align: middle;
+  flex: 0 0 34px;
+  background: var(--sticker-sheet) var(--sticker-x, 0%) var(--sticker-y, 0%) / 300% 200% no-repeat;
+  mask: none;
+}
+body .ko-sticker::before { margin-inline-end: 5px; }
+.sdh[onclick="tg('vo')"], .ko-sticker.vocab, .ko-sticker.quiz { --sticker-x: 50%; }
+.sdh[onclick="tg('ot')"], .ko-sticker.mix, .ko-sticker.gap { --sticker-x: 100%; }
+.ko-sticker.cards, .ko-sticker.quiz, .ko-sticker.gap { --sticker-y: 100%; }
+@media (max-width: 740px) {
+  body:has(#rt .kosay) .home .sel-r { gap: 6px; }
+}
+
+/* Keep the interior photo visible. Give individual labels their own reading surface. */
+body:has(#rt .kosay):not(:has(#app .home)) #app > :is(.ttl, .gpw, .pg, .back),
+body:has(#rt .kosay):not(:has(#app .home)) .wl > summary {
+  background: #fff8e9;
+  color: #49344b;
+  padding: .45em .75em;
+  border-radius: 10px;
+}
+body:has(#rt .kosay) .kosay {
+  font-family: 'Nanum Pen Script', 'Noto Sans KR', cursive;
+  font-weight: 400;
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: .95;
+  background: #fbefd7;
+  transform: rotate(-3deg);
+  box-shadow: 0 4px 12px #281a2350;
+}
+
+/* Thematic decoration across the header, course folders and practice views. */
+:is(.bar h1, .bar button.gb, .sdb .ep:not(:has(.ko-sticker)), .back,
+    .ck:has(input[onchange^="selS"]) > span, .mk,
+    .row :is(#no, #yes, #ht, #ck, #nx, [onclick="dadd()"]),
+    .opt:is(.ok, .no), .pg)::before {
+  content: '';
+  display: inline-block;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-inline-end: .35em;
+  vertical-align: middle;
+  background: var(--sticker-sheet) var(--sticker-x, 0%) var(--sticker-y, 0%) / 300% 200% no-repeat;
+}
+.bar h1::before { width: 2.75rem; height: 2.75rem; }
+:is(.bar h1, .bar button.gb[onclick="share()"], .sdb .ep.plus) { --sticker-x: 100%; }
+:is(#lg, .sdb:has(.ep[onclick^="hub('vo:"]) .ep) { --sticker-x: 50%; }
+:is(.bar button.gb[onclick$=",'k')"], .ck:has(input[onchange*="'k'"]), .mk.k, #yes, #ck, #nx, .opt.ok) {
+  --sticker-x: 50%;
+  --sticker-y: 100%;
+}
+:is(.bar button.gb[onclick$=",'n')"], .ck:has(input[onchange*="'n'"]), .mk.n, #no, .back, .pg) {
+  --sticker-y: 100%;
+}
+:is(#ht, .opt.no, .row [onclick="dadd()"]) { --sticker-x: 100%; --sticker-y: 100%; }
+.mk::before { margin: 0; }
+.icon-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+select#who {
+  padding-inline-start: 2.85em;
+  background-image: var(--profile-sticker), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23725078' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: 1.9rem, 12px 8px;
+  background-position: left .45em center, right 10px center;
+}
+body:has(#rt .kosay) { --profile-sticker: url('korean-profile.webp'); }
+body:not(:has(#rt .kosay)) { --profile-sticker: url('english-profile.webp'); }
